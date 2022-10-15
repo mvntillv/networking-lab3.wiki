@@ -1,19 +1,19 @@
 ## **Introducción**
-Es posible que en algún momento busquemos segmentar nuestra red privada, debido a posibles necesidades corporativas o personales. Para este proceso, es común utilizar un conmutador con la capacidad de gestionar VLAN's; VLAN es un método para crear redes lógicas independientes dentro de una misma red física.​ Varias VLAN pueden coexistir en un único conmutador físico o en una única red física. En esta práctica, retomaremos los conceptos relacionados con redes de área local, y por medio del software Cisco Packet Tracer, se construirá una red con 3 switches, 1 router y 6 computadoras personales, con el fin de realizar tareas de configuración, análisis de protocolos y conectividad entre dispositivos.
+El subneteo es una práctica que nos permite segmentar nuestra red privada, dado un rango de direcciones IPv4 que estén bajo nuestra propiedad. Es posible y en muchos casos necesario usar el rango de direcciones de nuestra red para crear subredes, donde con una configuración óptima se logra la interconexión entre dispositivos pertenecientes a la misma subred, pero a su vez con dispositivos pertenecientes a distintas subredes. Para este proceso, es necesario utilizar conmutadores con la capacidad de gestionar VLAN's. Estas Virtual Local Area Network son un método para crear redes lógicas independientes dentro de una misma red física.​ Varias VLAN pueden coexistir en un único conmutador físico o en una única red física. En esta práctica, retomaremos los conceptos relacionados con redes de área local, y por medio del software Cisco Packet Tracer, se construirá una red de área local con 4 switches, 1 router y 12 computadoras personales, además, se establecerá una división de direcciones que cumpla con las necesidades de nuestra red, con el fin de realizar tareas de configuración, análisis de protocolos y conectividad entre dispositivos.
 
 ## **Red**
 
 ![Red](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.%20Red.png)
 
 ### **Tipo de red:**
-Esta red es de área local, pues está hecha para entender de forma más intuitiva cómo ocurre el fraccionamiento de una red local y la comunicación dentro de esta. Las redes de área local (LAN), son redes de propiedad privada que operan dentro de un solo edificio, como una casa, oficina o empresa. Las redes LAN se utilizan ampliamente para conectar computadoras personales y otros dispositivos con el fin de compartir recursos e intercambiar información **[1]**.
+Esta red es de área local, pues está hecha para poner en práctica técnicas de segmentación de red a través de la creación de VLAN's y el subneteo de red. Las redes de área local (LAN), son redes de propiedad privada que operan dentro de un solo edificio, como una casa, oficina o empresa. Las redes LAN se utilizan ampliamente para conectar computadoras personales y otros dispositivos con el fin de compartir recursos e intercambiar información **[1]**.
 
 ### **Hardware de red:**
 Esta red simulada está compuesta por tres tipos de elementos de red distintos:
 1. Router 2811 with IOS15:
 Estos son los dispositivos físicos que los proveedores de servicios de internet distribuyen para que el usuario final pueda conectarse a la red de internet por cable o xDSL. El router 2811 admite un módulo de red mejorado (NME) simple, cuatro tarjetas de interfaz WAN de alta velocidad simples o dos dobles (HWIC), dos AIM, dos módulos de datos de voz en paquete (PVDM), dos conexiones Fast Ethernet y 24 puertos de salida de alimentación telefónica IP.
 
-![Router](https://github.com/mvntillv/networking-lab2/blob/main/Media/0.1.%20Router.png)
+![Router](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.1.%20Router.png)
 
 2. Switch 2960 with IOS15:
 Un switch es un dispositivo de interconexión usado para conectar equipos en una red de área local (LAN); este dispositivo sigue el estándar Ethernet (IEEE 802.3).
@@ -24,11 +24,11 @@ Algunas de las características que incluye el switch utilizado son:
 * Seguridad IEEE 802.1X
 * Control de bucles: Spanning Tree
 
-![Switch](https://github.com/mvntillv/networking-lab2/blob/main/Media/0.2.%20Switch.png)
+![Switch](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.2.%20Switch.png)
 
 3. Computadora personal: Es común que en un campus universitario encontremos salas de computadoras de escritorio; la mayoría de estas usa una conexión por cable para entrar a la internet. En nuestra red simulada, las computadoras personales se conectan al conmutador mediante un cable directo, este es un cable de alambre de cobre de par trenzado para uso en red LAN (Local Area Network).
 
-![PC](https://github.com/mvntillv/networking-lab2/blob/main/Media/0.3.%20PC.png)
+![PC](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.3.%20PC.png)
 
 ### **Modelo:**
 El modelo presente en la red simulada es el modelo OSI, en este modelo existen conjuntos de protocolos que controlan la comunicación entre los dispositivos de la red. Este modelo divide el proceso de comunicación de datos en 7 capas abstractas, cada una con una función específica.
@@ -42,17 +42,22 @@ El modelo presente en la red simulada es el modelo OSI, en este modelo existen c
 
 ### **Protocolos:**
 * Ethernet: Es una tecnología que nació hace varias décadas y que vincula software o hardware entre sí, mediante cables de redes LAN. De esta manera ethernet permite el intercambio de datos entre terminales.
+* ARP: El primer protocolo a nivel de red es el ARP (Address Resolution Protocol, Protocolo de resolución de direcciones). ARP convierte dinámicamente las direcciones de internet en las direcciones de hardware exclusivas de las redes de área local.
 * PPP: El protocolo punto a punto admite la transmisión de paquetes de red a través de un enlace serial punto a punto mediante la especificación de mecanismos de tramas para encapsular protocolos de red.
 * PPPoE: Es un protocolo de capa de enlace que encapsula tramas de PPP en tramas Ethernet. PPPoE permite que varios hosts en una Ethernet se conecten a un servidor de acceso remoto de banda ancha.
-* IPv4: El protocolo de internet usa direcciones de cuatro octetos separados por un punto, dando un total de 32 bits, cada octeto con un número del 0 al 255. Ejemplo: 192.168.2.47.
+* IPv4: El protocolo de internet usa direcciones de cuatro octetos separados por un punto, dando un total de 32 bits, cada octeto con un número del 0 al 255. Ejemplo: 190.37.40.12.
 * VTP: El protocolo VTP permite centralizar y simplificar la administración en un dominio de VLAN's, reduciendo la necesidad de configurar la misma VLAN en todos los nodos.
 * STP: La función del protocolo STP es la de gestionar la presencia de bucles debido a la existencia de enlaces redundantes. El protocolo permite a los dispositivos de interconexión activar o desactivar automáticamente los enlaces de conexión, de forma que se garantice la eliminación de bucles.
 
 ## **Proceso de configuración**
 
-1. En primer lugar se recreó la topología lógica de la red haciendo uso del software Cisco Packet Tracer. Se hizo uso de tres Switch Cisco Serie 2960, un Router Cisco 2811 y seis computadoras personales; todos estos elementos fueron expuestos con anterioridad.
+1. En primer lugar se recreó la topología lógica de la red haciendo uso del software Cisco Packet Tracer, además, se ha realizado el cableado estructurado siguiendo este recorrido: PC X - Jack X 1 - MainPatchPannel X - PatchPannelInterconexionA X - PatchPannelInterconexion B X - Switch; El primero es un patch pannel general, donde están conectadas todas las doce computadoras; el segundo es el patch pannel de interconexion de subred, donde están conectadas todas las computadoras pertenecientes a una misma subred; por último, hay un patch pannel de interconexión física, donde están conectadas las computadoras personales que se enlazan a un único switch. Se usaron cuatro Switch Cisco Serie 2960, un Router Cisco 2811 y doce computadoras personales; todos estos elementos fueron expuestos con anterioridad.
 
-![Topologia](https://github.com/mvntillv/networking-lab2/blob/main/Media/1.%20Topolog%C3%ADa.png)
+![SalaDeRed](https://github.com/mvntillv/networking-lab3/blob/main/Media/1.1.%20Sala%20de%20redes.png)
+
+![Cableado](https://github.com/mvntillv/networking-lab3/blob/main/Media/1.2.%20Cableado%20estructurado.png)
+
+![Topología](https://github.com/mvntillv/networking-lab3/blob/main/Media/1.3.%20Topolog%C3%ADa%20de%20red.png)
 
 2. Como segundo paso, se realizó la configuración básica de los switches y el router. Además, se asignaron manualmente direcciones IP, máscaras de subred y puertas de acceso a cada interfaz de red Ethernet de las computadoras personales.
 Para la configuración de los dispositivos intermedios, se configuró el hostname, las contraseñas de consola, enable y telnet, que fue configurada como "cisco", también un mensaje de inicio. Esta configuración se guardó como configuración de inicio en todos los dispositivos.
