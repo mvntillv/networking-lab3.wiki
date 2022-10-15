@@ -59,119 +59,131 @@ El modelo presente en la red simulada es el modelo OSI, en este modelo existen c
 
 ![Topología](https://github.com/mvntillv/networking-lab3/blob/main/Media/1.3.%20Topolog%C3%ADa%20de%20red.png)
 
-2. Como segundo paso, se realizó la configuración básica de los switches y el router. Además, se asignaron manualmente direcciones IP, máscaras de subred y puertas de acceso a cada interfaz de red Ethernet de las computadoras personales.
-Para la configuración de los dispositivos intermedios, se configuró el hostname, las contraseñas de consola, enable y telnet, que fue configurada como "cisco", también un mensaje de inicio. Esta configuración se guardó como configuración de inicio en todos los dispositivos.
-En el caso de los switches, se crea una VLAN nativa con su respectiva dirección IP, máscara de subred y puerta de acceso, que actuará posteriormente como enlaces troncales para la comunicación de mismas VLAN's en distintos dispositivos intermedios. El código usado fue:
+2. El espacio de direcciones IPv4 del que se dispone es 190.37.0.0/16. Para esta red, el propósito es dividir el espacio de direcciones para conseguir redes con una capacidad de 254 clientes, entonces, se procede con la técnica de subneteo:
+Primero determinamos el número de clientes (254) y lo convertimos a binario (11111110); luego, reservamos los bits de máscara de subred y deteminamos el valor de incremento. Para esto, tomamos nuestra máscara de subred inicial (11111111.11111111.00000000.00000000), y luego, tomando en cuenta que se necesitan 8 bits para la cantidad de clientes necesaria, se obtiene la nueva máscara de subred sumando esa misma cantidad de bits a la máscara anterior (11111111.11111111.11111111.00000000); Por último, el número de incremento se da por la posición del último bit, que en este caso es el número uno del tercer octeto, es decir, cada subred disponible tiene esta forma:
 
-![Switch Init Config](https://github.com/mvntillv/networking-lab2/blob/main/Media/2.2.1.%20Configuracion%20Inicial%20Switch.png)
+190.37.0.0-255
+190.37.1.0-255
+190.37.2.0-255
+190.37.3.0-255
+...
+190.37.255.0-255
+
+Con esto se determina que aplicando la técnica de subneteo, con estos requerimientos y este espacio de direcciones, se obtiene un total de 256 subredes, cada una con 256 direcciones, de las cuales 254 están destinadas a host y el aumento se da en uno por uno sobre el tercer octeto, desde 0 hasta 255.
+Sin embargo, para esta red de área local son necesarias únicamente 5 subredes, por lo que hay un total de 251 redes sin usar. Los espacios de direcciones elegidos son:
+
+* VLAN 99 (Nativa): 190.37.99.0-255
+* VLAN 20 (Estudiantes): 190.37.20.0-255
+* VLAN 35 (Biblioteca): 190.37.35.0-255
+* VLAN 40 (Cuerpo docente/personal): 190.37.40.0-255
+* VLAN 55 (Servicio técnico): 190.37.55.0-255
+
+3. Tomando en cuenta este planteamiento, se construye la tabla de direccionamiento de la topología de nuestra red de área local:
+
+![Tabla](https://github.com/mvntillv/networking-lab3/blob/main/Media/3.%20Tabla%20de%20direcciones.png)
+
+4. Seguido a esto se realizó la configuración básica de los switches y el router. Además, se asignaron manualmente direcciones IP, máscaras de subred y puertas de acceso a cada interfaz de red Ethernet de las computadoras personales, dada la configuración previamente tabulada. Para la configuración de los dispositivos intermedios, se configuró el hostname, las contraseñas de consola, enable y telnet, que fue configurada como "cisco", también un mensaje de inicio. Esta configuración se guardó como configuración de inicio en todos los dispositivos.
+En el caso de los switches, se crea una VLAN nativa con su respectiva dirección IP, máscara de subred y puerta de acceso, que actuará posteriormente como enlaces troncales para la comunicación de mismas VLAN's en distintos dispositivos intermedios. Para esto se accede al CLI de cada switch, y se aplica:
+
+![Switch Init Config](https://github.com/mvntillv/networking-lab3/blob/main/Media/4.1.%20Configuraci%C3%B3n%20Switch.png)
 
 En el caso del router, la configuración aplicada fue superficial, ya que posteriormente se continúa el proceso configuración de este dispositivo.
 
-![Router Init Config](https://github.com/mvntillv/networking-lab2/blob/main/Media/2.2.2.%20Configuracion%20Inicial%20Router.png)
+![Router Init Config](https://github.com/mvntillv/networking-lab3/blob/main/Media/4.2.%20Configuraci%C3%B3n%20Router.png)
 
 Por último, para la configuración de las NIC de las computadoras personales, basta con entrar a la pestaña Desktop en el PC y luego ingresar a IP Configuration, donde podremos realizar la configuración de la siguiente manera:
 
-![Config IP](https://github.com/mvntillv/networking-lab2/blob/main/Media/2.3.%20Configuracion%20IP.png)
+![Config IP](https://github.com/mvntillv/networking-lab3/blob/main/Media/4.3.%20Configuraci%C3%B3n%20NIC.png)
 
-La siguiente tabla sirvió de referencia para configurar cada interfaz de red:
+5. Para averiguar si las interfaces de red Ethernet de las computadoras personales están bien configuradas, es necesario ingresar a la interfaz de línea de comandos de cada computadora, para luego aplicar el comando "ipconfig", donde se obtiene la información necesaria para comparar la configuración realizada con la tabla de referencia.
 
-![Tabla 1](https://github.com/mvntillv/networking-lab2/blob/main/Media/2.1.%20Tabla.png)
+![IP1](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.1.%20PC1.png)
 
-3. Para averiguar si las interfaces de red Ethernet de las computadoras personales están bien configuradas, es necesario ingresar a la interfaz de línea de comandos de cada computadora, para luego aplicar el comando "ipconfig", donde se obtiene la información necesaria para comparar la configuración realizada con la tabla de referencia.
+![IP2](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.2.%20PC2.png)
 
-![IP1](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.1.%20Verificaci%C3%B3nPC1.png)
+![IP3](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.3.%20PC3.png)
 
-![IP2](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.2.%20Verificaci%C3%B3nPC2.png)
+![IP4](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.4.%20PC4.png)
 
-![IP3](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.3.%20Verificaci%C3%B3nPC3.png)
+![IP5](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.5.%20PC5.png)
 
-![IP4](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.4.%20Verificaci%C3%B3nPC4.png)
+![IP6](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.6.%20PC6.png)
 
-![IP5](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.5.%20Verificaci%C3%B3nPC5.png)
+![IP7](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.7.%20PC7.png)
 
-![IP6](https://github.com/mvntillv/networking-lab2/blob/main/Media/3.6.%20Verificaci%C3%B3nPC6.png)
+![IP8](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.8.%20PC8.png)
 
-4. Se procede con la creación de las VLAN's, teniendo en cuenta la tabla de referencia.
+![IP9](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.9.%20PC9.png)
 
-![Tabla 2](https://github.com/mvntillv/networking-lab2/blob/main/Media/4.1.%20Tabla%20VLAN.png)
+![IP10](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.10.%20PC10.png)
+
+![IP11](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.11.%20PC11.png)
+
+![IP12](https://github.com/mvntillv/networking-lab3/blob/main/Media/5.12.%20PC12.png)
+
+6. Se procede con la creación de las VLAN's, teniendo en cuenta la tabla de referencia.
+
+![TablaVLAN](https://github.com/mvntillv/networking-lab3/blob/main/Media/6.0.%20Tabla%20de%20VLANs.png)
 
 Para esto, entramos a la CLI del switch que queremos configurar, e ingresamos los comandos para crear las VLAN's, luego, para asignar los puertos del switch a cada VLAN y configurarlos, y por último, para asignar las direcciones IP a las VLAN's de cada switch:
 
-![ConfigVLANS](https://github.com/mvntillv/networking-lab2/blob/main/Media/4.1.%20Configuracion%20VLANS.png)
+![CreacionVLAN](https://github.com/mvntillv/networking-lab3/blob/main/Media/6.1.%20Creaci%C3%B3n%20de%20VLANs.png)
 
-Este proceso se repite con todos los switches, tomando en cuenta la tabla de referencia al momento de aplicar la configuración.
+![ConfigVLAN](https://github.com/mvntillv/networking-lab3/blob/main/Media/6.2.%20Configuraci%C3%B3n%20de%20VLANs.png)
 
-5. Para verificar que se han creado las VLAN, desde la misma CLI ingresamos el comando "show ip interface vlan X", donde X es el número de la VLAN que se desea comprobar; así obtuvimos la información necesaria para comprobar que las VLAN estaban activas y bien configuradas:
+Este proceso se repite con todos los switches.
 
-![VLAN99](https://github.com/mvntillv/networking-lab2/blob/main/Media/5.1.%20VLAN%2099.png)
+7. Para verificar que se han creado las VLAN, desde la misma CLI ingresamos el comando "show ip interface vlan X", donde X es el número de la VLAN que se desea comprobar; así obtuvimos la información necesaria para comprobar que las VLAN estaban activas y bien configuradas:
 
-![VLAN10](https://github.com/mvntillv/networking-lab2/blob/main/Media/5.2.%20VLAN%2010.png)
+![VLAN99](https://github.com/mvntillv/networking-lab3/blob/main/Media/7.1.%20Verificaci%C3%B3n%20VLAN%2099.png)
 
-![VLAN15](https://github.com/mvntillv/networking-lab2/blob/main/Media/5.3.%20VLAN%2015.png)
+![VLAN35Y20](https://github.com/mvntillv/networking-lab3/blob/main/Media/7.2.%20Verificaci%C3%B3n%20VLAN%2035%20y%2020.png)
 
-![VLAN30](https://github.com/mvntillv/networking-lab2/blob/main/Media/5.4.%20VLAN%2030.png)
+![VLAN40Y55](https://github.com/mvntillv/networking-lab3/blob/main/Media/7.3.%20Verificaci%C3%B3n%20VLAN%2040%20y%2055.png)
 
-Este proceso de verificación debe repetirse con todos los switches en donde fue creada una VLAN.
+Este proceso de verificación debe repetirse con todos los switches en donde fue creada una VLAN; nos encontramos con que cada VLAN está configurada correctamente y activa.
 
-6. El siguiente paso es intentar conectividad tres veces: Con un dispositivo de la misma VLAN, con un dispositivo de una VLAN distinta y con la puerta de acceso. Para esto, ingresamos al Command Prompt de la computadora personal desde la que queremos hacer la prueba de conexión e ingresamos el comando "ping X", donde X es la dirección IPv4 del receptor de la señal. Al hacerlo, nos encontramos con el siguiente escenario:
+8. En este punto, es necesario configurar la interfaz Ethernet f0/0 del router para permitir la comunicación inter VLAN. Para esto, es necesaria la creación de cinco interfaces, cada una asociada a una respectiva VLAN, donde posteriormente se activan cada una de estas interfaces para permitir la comunicación, de esta manera:
 
-![Conectividad](https://github.com/mvntillv/networking-lab2/blob/main/Media/6.1.%20Conectividad.png)
+![ConfiguracionDelRouter](https://github.com/mvntillv/networking-lab3/blob/main/Media/8.1.%20Configuraci%C3%B3n%20Router.png)
 
-![ConectividadPKT](https://github.com/mvntillv/networking-lab2/blob/main/Media/6.2.%20Conectividad%20PKT.png)
+9. En este punto se puede intentar conectividad de tres maneras: Con un dispositivo perteneciente a la misma VLAN, con un dispositivo perteneciente a una VLAN distinta y con la puerta de acceso. Para esto, ingresamos al Command Prompt de la computadora personal desde la que queremos hacer la prueba de conexión e ingresamos el comando "ping X", donde X es la dirección IPv4 del receptor de la señal. Al hacerlo, nos encontramos con el siguiente escenario:
 
-Como se puede ver, se ha logrado la conexión y el envío de paquetes entre dispositivos pertenecientes a una misma VLAN, pero al intentar la comunicación con dispositivos de otra VLAN, o con la puerta de acceso, no se recibe una respuesta del otro lado.
+![Ping](https://github.com/mvntillv/networking-lab3/blob/main/Media/9.1.%20Conectividad.png)
 
-7. Para solucionar esto, es necesario continuar con la configuración del router y asignar direcciones IP a las VLAN previamente creadas, para finalizar la configuración de estas y lograr la comunicación entre VLAN's, para esto aplicanos la siguiente configuración:
+Como se puede ver, se ha logrado la conexión y el envío de unidades de datos entre dispositivos pertenecientes a una misma VLAN, también entre dispositivos pertenecientes a una distinta VLAN y por último, con cada puerta de acceso. Podemos observar que en un primer momento falla la comunicación con dispositivos pertenecientes a otra VLAN, sin embargo, este efecto sucede cuando se establece la comunicación por primera vez y no sucede más, las comunicaciones posteriores son exitosas.
 
-![RouterConfig](https://github.com/mvntillv/networking-lab2/blob/main/Media/7.1.1.%20Config%20Router.png)
+10. Debido a que hasta el momento toda la configuración se ha realizado de forma correcta, es posible intentar ingresar a la línea de comandos de un dispositivo intermedio desde una computadora personal. Para esto, se ingresa al Command Prompt y se aplica el comando "telnet X", donde X es la dirección IPv4 del dispositivo al que buscamos acceder.
 
-Finalmente, al hacer las mismas pruebas de conexión, nos encontramos con que se ha solucionado este problema y hemos establecido comunicación con la puerta de acceso, pero además con dispositivos pertenecientes a distintas VLAN:
-
-![Conectividad 2](https://github.com/mvntillv/networking-lab2/blob/main/Media/7.2.%20Conectividad.png)
-
-![Conectividad 2 PKT](https://github.com/mvntillv/networking-lab2/blob/main/Media/7.3.%20Conectividad%20PKT.png)
-
-En la simulación, podemos observar que en un primer momento falla la comunicación con dispositivos pertenecientes a otra VLAN, sin embargo, este efecto sucede cuando se establece la comunicación por primera vez y no sucede más, las comunicaciones posteriores son exitosas.
-
-8. En cada switch, el protocolo STP tiene una configuración predeterminada y asigna pesos a los switches que estén interconectados, para asignar posteriormente un "root bridge" o puente raíz. El puente raíz es el puente con el peso más bajo; las decisiones que asignan los puertos raíz (el puerto con la mejor ruta al puente raíz) se toman desde la perspectiva del puente raíz.  Para ver la configuración del protocolo STP en cada switch, basta con ingresar al CLI y hacer el comando "show spanning-tree".
-
-![STP 1](https://github.com/mvntillv/networking-lab2/blob/main/Media/8.1.1.%20STP.png)
-
-![STP 2](https://github.com/mvntillv/networking-lab2/blob/main/Media/8.1.2.%20STP.png)
-
-![STP 3](https://github.com/mvntillv/networking-lab2/blob/main/Media/8.1.3.%20STP%202.png)
-
-![STP 4](https://github.com/mvntillv/networking-lab2/blob/main/Media/8.1.4.%20STP%202.png)
-
-Los resultados nos dicen que el switch asignado como puente raíz es el número 1, así mismo, todas sus VLAN son asignadas puente raíz. Esto podría causar un problema de colisiones en la red; para solucionar esto de manera superficial (Ya que es necesario hacer una configuración minuciosa), simplemente podríamos asignar a cada switch una distinta VLAN, y desde ese switch, configurar la VLAN seleccionada como puente raíz, de forma que cada switch tenga una VLAN asignada como puente raíz distinta.
-
-Para ajustar el STP, se hace la siguiente configuración:
-
-![STP Config](https://github.com/mvntillv/networking-lab2/blob/main/Media/8.2.1.%20Config%20STP.png)
-
-Nótese que la configuración está hecha en dos distintos switches.
-
-9. Debido a que hasta el momento toda la configuración se ha realizado de forma correcta, es posible intentar ingresar a la línea de comandos de un dispositivo intermedio desde una computadora personal. Para esto, se ingresa al Command Prompt y se aplica el comando "telnet X", donde X es la dirección IPv4 del dispositivo al que buscamos acceder.
-
-![Telnet](https://github.com/mvntillv/networking-lab2/blob/main/Media/9.%20Telnet.png)
+![Telnet](https://github.com/mvntillv/networking-lab3/blob/main/Media/10.1.%20Telnet.png)
 
 Al hacer la prueba de acceso con todos los dispositivos intermedios, fue posible acceder a todos los dispositivos, pues como se ha mencionado, las configuraciones fueron aplicadas de forma correcta y no ha sido necesario solucionar un error.
 
-10. Pruebas de conexión:
-* Computadora perteneciente a una misma VLAN:
-![SimSameVLAN](https://github.com/mvntillv/networking-lab2/blob/main/Media/10.1.%20Same%20VLAN.png)
+11. Pruebas de conexión:
+* Computadora perteneciente a una misma VLAN: En este escenario, vemos como en un primer momento hay una solicitud ARP para determinar la dirección física destino, ya obtenida esta dirección, se usa para el envió de la unidad de datos, donde se logra una comunicación efectiva.
+![SimSameVLANarp](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.1.%20Misma%20VLAN.png)
 
-* Computadora a switch:
-![Sim PC SW](https://github.com/mvntillv/networking-lab2/blob/main/Media/10.2.%20PC%20SW.png)
+![SimSameVLANicmp](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.2.%20Misma%20VLAN.png)
 
-* Computadora a router:
-![Sim PC R](https://github.com/mvntillv/networking-lab2/blob/main/Media/10.3.%20PC%20R.png)
-
-* Ping a la puerta de acceso:
-![Ping to gateway](https://github.com/mvntillv/networking-lab2/blob/main/Media/10.4.1.%20Ping%20to%20Gateway.png)
+![SameVLANpdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.3.%20Misma%20VLAN%20PDU%20Info.png)
 
 * Computadora perteneciente a una distinta VLAN:
-![Sim Dif VLAN](https://github.com/mvntillv/networking-lab2/blob/main/Media/10.5.%20Different%20VLAN.png)
+![SimOVLAN](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.4.%20Distinta%20VLAN.png)
+
+![SimOVLANpdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.5.%20Distinta%20VLAN%20PDU%20Info.png)
+
+* Computadora a router:
+![Sim PC R](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.8.%20PC%20to%20Router.png)
+
+![Sim PC R pdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.8.%20PC%20to%20Router%20PDU%20Info.png)
+
+* Computadora a switch:
+![Sim PC SW](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.6.%20PC%20to%20Switch.png)
+
+![Sim PC SW pdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.7.%20PC%20to%20Switch%20PDU%20Info.png)
+
+* Ping a la puerta de acceso:
+![GatewayPing](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.9.%20Ping%20to%20gateway.png)
 
 En las pruebas de red nos encontramos con el escenario esperado: Se ha conseguido establecer conexión entre todos los dispositivos de una misma VLAN, todos los dispositivos pertenecientes a una distinta VLAN y por último, con cada puerta de acceso.
 
