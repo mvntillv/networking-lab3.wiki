@@ -62,12 +62,12 @@ El modelo presente en la red simulada es el modelo OSI, en este modelo existen c
 2. El espacio de direcciones IPv4 del que se dispone es 190.37.0.0/16. Para esta red, el propósito es dividir el espacio de direcciones para conseguir redes con una capacidad de 254 clientes, entonces, se procede con la técnica de subneteo:
 Primero determinamos el número de clientes (254) y lo convertimos a binario (11111110); luego, reservamos los bits de máscara de subred y deteminamos el valor de incremento. Para esto, tomamos nuestra máscara de subred inicial (11111111.11111111.00000000.00000000), y luego, tomando en cuenta que se necesitan 8 bits para la cantidad de clientes necesaria, se obtiene la nueva máscara de subred sumando esa misma cantidad de bits a la máscara anterior (11111111.11111111.11111111.00000000); Por último, el número de incremento se da por la posición del último bit, que en este caso es el número uno del tercer octeto, es decir, cada subred disponible tiene esta forma:
 
-190.37.0.0-255
-190.37.1.0-255
-190.37.2.0-255
-190.37.3.0-255
-...
-190.37.255.0-255
+* 190.37.0.0-255
+* 190.37.1.0-255
+* 190.37.2.0-255
+* 190.37.3.0-255
+* ...
+* 190.37.255.0-255
 
 Con esto se determina que aplicando la técnica de subneteo, con estos requerimientos y este espacio de direcciones, se obtiene un total de 256 subredes, cada una con 256 direcciones, de las cuales 254 están destinadas a host y el aumento se da en uno por uno sobre el tercer octeto, desde 0 hasta 255.
 Sin embargo, para esta red de área local son necesarias únicamente 5 subredes, por lo que hay un total de 251 redes sin usar. Los espacios de direcciones elegidos son:
@@ -143,7 +143,7 @@ Este proceso se repite con todos los switches.
 
 Este proceso de verificación debe repetirse con todos los switches en donde fue creada una VLAN; nos encontramos con que cada VLAN está configurada correctamente y activa.
 
-8. En este punto, es necesario configurar la interfaz Ethernet f0/0 del router para permitir la comunicación inter VLAN. Para esto, es necesaria la creación de cinco interfaces, cada una asociada a una respectiva VLAN, donde posteriormente se activan cada una de estas interfaces para permitir la comunicación, de esta manera:
+8. En este punto, es necesario configurar la interfaz Ethernet f0/0 del router para permitir la comunicación inter VLAN. Para esto, es necesaria la creación de cinco interfaces, cada una asociada a una respectiva VLAN, donde posteriormente se configura el protocolo IEEE 802.1q, que permite el truncamiento entre switches; esto se hace en cada una de estas interfaces para permitir la comunicación, de esta manera:
 
 ![ConfiguracionDelRouter](https://github.com/mvntillv/networking-lab3/blob/main/Media/8.1.%20Configuraci%C3%B3n%20Router.png)
 
@@ -151,7 +151,7 @@ Este proceso de verificación debe repetirse con todos los switches en donde fue
 
 ![Ping](https://github.com/mvntillv/networking-lab3/blob/main/Media/9.1.%20Conectividad.png)
 
-Como se puede ver, se ha logrado la conexión y el envío de unidades de datos entre dispositivos pertenecientes a una misma VLAN, también entre dispositivos pertenecientes a una distinta VLAN y por último, con cada puerta de acceso. Podemos observar que en un primer momento falla la comunicación con dispositivos pertenecientes a otra VLAN, sin embargo, este efecto sucede cuando se establece la comunicación por primera vez y no sucede más, las comunicaciones posteriores son exitosas.
+Como se puede ver, se ha logrado la conexión y el envío de unidades de datos entre dispositivos pertenecientes a una misma VLAN, también entre dispositivos pertenecientes a una distinta VLAN y por último, con cada puerta de acceso.
 
 10. Debido a que hasta el momento toda la configuración se ha realizado de forma correcta, es posible intentar ingresar a la línea de comandos de un dispositivo intermedio desde una computadora personal. Para esto, se ingresa al Command Prompt y se aplica el comando "telnet X", donde X es la dirección IPv4 del dispositivo al que buscamos acceder.
 
@@ -161,6 +161,7 @@ Al hacer la prueba de acceso con todos los dispositivos intermedios, fue posible
 
 11. Pruebas de conexión:
 * Computadora perteneciente a una misma VLAN: En este escenario, vemos como en un primer momento hay una solicitud ARP para determinar la dirección física destino, ya obtenida esta dirección, se usa para el envió de la unidad de datos, donde se logra una comunicación efectiva.
+
 ![SimSameVLANarp](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.1.%20Misma%20VLAN.png)
 
 ![SimSameVLANicmp](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.2.%20Misma%20VLAN.png)
@@ -168,28 +169,31 @@ Al hacer la prueba de acceso con todos los dispositivos intermedios, fue posible
 ![SameVLANpdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.3.%20Misma%20VLAN%20PDU%20Info.png)
 
 * Computadora perteneciente a una distinta VLAN:
+
 ![SimOVLAN](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.4.%20Distinta%20VLAN.png)
 
 ![SimOVLANpdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.5.%20Distinta%20VLAN%20PDU%20Info.png)
 
 * Computadora a router:
+
 ![Sim PC R](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.8.%20PC%20to%20Router.png)
 
 ![Sim PC R pdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.8.%20PC%20to%20Router%20PDU%20Info.png)
 
 * Computadora a switch:
+
 ![Sim PC SW](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.6.%20PC%20to%20Switch.png)
 
 ![Sim PC SW pdu](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.7.%20PC%20to%20Switch%20PDU%20Info.png)
 
 * Ping a la puerta de acceso:
+
 ![GatewayPing](https://github.com/mvntillv/networking-lab3/blob/main/Media/11.9.%20Ping%20to%20gateway.png)
 
 En las pruebas de red nos encontramos con el escenario esperado: Se ha conseguido establecer conexión entre todos los dispositivos de una misma VLAN, todos los dispositivos pertenecientes a una distinta VLAN y por último, con cada puerta de acceso.
 
 ## **Conclusiones**
-Es posible segmentar nuestra red atendiendo a demandas personales o corporativas. Para este proceso es necesario la configuración de dispositivos intermedios, que funcionarán para la creación de estas divisiones. El switch es el dispositivo con la capacidad de segmentar nuestra red por medio de VLAN's; para este proceso, es necesaria la configuración de estos dispositivos y la posterior creación y configuración de VLAN's mediante comandos.
-En este tipo de redes pueden surgir enlaces redundantes, los cuáles se pueden identificar y configurar mediante el protocolo Spanning-Tree (STP).
+Es posible segmentar nuestra red atendiendo a demandas personales o corporativas. Para este proceso, primero es necesario determinar una división de red por medio de la técnica de subneteo, con el fin de disponer de subredes con capacidad para 254 host. Luego se aplica la configuración de dispositivos intermedios, que funcionarán para la creación de estas divisiones por medio de VLAN's. El switch es el dispositivo con la capacidad de segmentar nuestra red por medio de VLAN's; para este proceso, es necesaria la configuración de estos dispositivos y la posterior creación y configuración de VLAN's mediante comandos.
 Durante la elaboración de la práctica, toda la configuración fue aplicada de manera correcta, por lo cuál no surgió ningún problema al momento de hacer pruebas de conexión. Por último, tomando en cuenta las pruebas de conexión, fue posible simular y analizar el tráfico generado dentro de la LAN al diagnosticar la conectividad entre PCs y estos con su puerta de enlace (gateway), para determinar finalmente que no hay ningún error de conectividad presente. 
 
 ## **Referencias**
