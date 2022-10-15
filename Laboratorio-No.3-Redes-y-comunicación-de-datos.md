@@ -3,7 +3,7 @@ Es posible que en algún momento busquemos segmentar nuestra red privada, debido
 
 ## **Red**
 
-![Red][(https://github.com/mvntillv/networking-lab2/blob/main/Media/0.%20Red.png)](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.%20Red.png)
+![Red][(https://github.com/mvntillv/networking-lab2/blob/main/Media/0.%20Red.png)](https://github.com/mvntillv/networking-lab3/blob/main/Media/0.%20Red.png)]
 
 ### **Tipo de red:**
 Esta red es de área local, pues está hecha para entender de forma más intuitiva cómo ocurre el fraccionamiento de una red local y la comunicación dentro de esta. Las redes de área local (LAN), son redes de propiedad privada que operan dentro de un solo edificio, como una casa, oficina o empresa. Las redes LAN se utilizan ampliamente para conectar computadoras personales y otros dispositivos con el fin de compartir recursos e intercambiar información **[1]**.
